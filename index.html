@@ -163,7 +163,7 @@ function pose(a,b,c=0){$('spinB').style.transform=`rotate(${c}deg)`;$('tagA').st
 // Save image: redraw the title, tree, tags and wish (yellow tag swung aside) on a canvas.
 const dl=window.claude?.use?window.claude.use('downloads').catch(()=>null):Promise.resolve(undefined);
 const load=src=>new Promise((ok,no)=>{const m=new Image();m.onload=()=>ok(m);m.onerror=no;m.src=src});
-function wishLines(){pose(0,-4);const t=msg.firstChild;if(!t||!t.length)return [];
+function wishLines(){pose(0,-12);const t=msg.firstChild;if(!t||!t.length)return [];
  msg.style.transform='none';const box=msg.getBoundingClientRect(),k=box.width/msg.offsetWidth,out=[],r=document.createRange();let i=0;
  for(const ch of t.data){r.setStart(t,i);r.setEnd(t,i+=ch.length);const c=r.getClientRects()[0];if(!c)continue;
   const y=((c.top+c.bottom)/2-box.top)/k,last=out[out.length-1];
@@ -187,7 +187,7 @@ async function picture(){
  side(strings[0]);tag(tags[0]);
  x.save();x.translate(200,275);x.rotate(-10*Math.PI/180);x.fillStyle='#fff4ce';x.font=`${size} ${'"Yay Demo","Wish Hand","Nothing You Could Do",cursive'}`;x.textBaseline='middle';
  lines.forEach(l=>x.fillText(l.s,l.x-35,l.y-28));x.restore();
- line(bridge);x.save();x.translate(216.5,121);x.rotate(-4*Math.PI/180);x.translate(-216.5,-121);tag(tags[1]);side(strings[1]);x.restore();x.drawImage(top,0,0,430,737);
+ line(bridge);x.save();x.translate(216.5,121);x.rotate(-12*Math.PI/180);x.translate(-216.5,-121);tag(tags[1]);side(strings[1]);x.restore();x.drawImage(top,0,0,430,737);
  return cv}
 let ready;
 function prepare(){ready=picture().then(cv=>new Promise(ok=>cv.toBlob(b=>ok(b?{blob:b,url:URL.createObjectURL(b)}:null),'image/png'))).catch(()=>null)}
