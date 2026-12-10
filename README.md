@@ -12,3 +12,7 @@ Open `index.html` in a browser. It is a single self-contained file (the tree fra
 ## License note
 
 `index.html` embeds the **Yay!_Demo** font, which its author distributes as a free demo for personal use. Get a commercial license from the author before using this card commercially or making the repository public.
+
+## Fonts
+
+- The text printed on the tag uses **Yay!_Demo** (Latin) and a subset of **ChenYuluoyan / 辰宇落雁體** (Chinese, embedded as "Wish Hand"). ChenYuluoyan is © 2022 Wang Li-Yu and Liu Wei-Chen, licensed under the SIL Open Font License 1.1 (see `OFL-ChenYuluoyan.txt`). The embedded subset is renamed because the original name is a Reserved Font Name.
