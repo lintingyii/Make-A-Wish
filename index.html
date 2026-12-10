@@ -40,6 +40,13 @@ button:focus-visible,#actions button:focus-visible,#close:focus-visible{outline:
 #go.alt{box-shadow:none}
 #go svg{width:17.8px;height:17.8px;animation:spin 2.6s infinite}
 #go.alt svg{opacity:1}
+#sendWrap i,#go{transition:transform .14s ease-out,box-shadow .14s ease-out}
+#sendWrap i:nth-of-type(1){--d:#7a9852}#sendWrap i:nth-of-type(2){--d:#93a581}#sendWrap i:nth-of-type(3){--d:#b4c3a6}
+@media (hover:hover){
+#sendWrap:hover i{transform:translate(-4px,-4px);box-shadow:1px 1px 0 var(--d),2px 2px 0 var(--d),3px 3px 0 var(--d),4px 4px 0 var(--d)}
+#sendWrap:hover #go{transform:translate(-4px,-4px)}
+#sendWrap:active i{transform:translate(-1px,-1px);box-shadow:1px 1px 0 var(--d)}
+#sendWrap:active #go{transform:translate(-1px,-1px)}}
 @keyframes spin{0%{transform:rotate(0);animation-timing-function:ease-in-out}38%,100%{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#go svg{animation:none}}
 #wish:focus{background:#fff}
