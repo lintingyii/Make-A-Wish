@@ -176,9 +176,10 @@ async function picture(){
  await Promise.all([document.fonts.load(`${size} "Yay Demo"`,text||'a'),document.fonts.load(`${size} "Wish Hand"`,text||'a')]).catch(()=>{});
  const [tree,top]=await Promise.all([load(F[F.length-1]),load('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(star))]);
  await Promise.all(tags.map(m=>m.decode().catch(()=>{})));
- const cv=document.createElement('canvas'),S=3;cv.width=430*S;cv.height=646*S;const x=cv.getContext('2d');x.scale(S,S);
- x.fillStyle='#f1f1f1';x.fillRect(0,0,430,646);x.fillStyle='#b5b5b540';
- for(let v=4.3;v<430;v+=32.304)x.fillRect(v,0,1,646);for(let v=5.7;v<646;v+=32.304)x.fillRect(0,v,430,1);
+ const cv=document.createElement('canvas'),S=1080/430,H=1920/S;cv.width=1080;cv.height=1920;const x=cv.getContext('2d');x.scale(S,S);
+ x.fillStyle='#f1f1f1';x.fillRect(0,0,430,H);x.fillStyle='#b5b5b540';
+ for(let v=4.3;v<430;v+=32.304)x.fillRect(v,0,1,H);for(let v=5.7;v<H;v+=32.304)x.fillRect(0,v,430,1);
+ x.translate(0,2*32.304);
  x.drawImage(tree,0,0,430,737);
  const tag=m=>x.drawImage(m,parseFloat(m.style.left),parseFloat(m.style.top),parseFloat(m.style.width),parseFloat(m.style.height));
  const line=(d,dx=0,dy=0)=>{x.save();x.translate(dx,dy);x.strokeStyle='#333';x.lineCap='round';x.lineWidth=1;x.stroke(new Path2D(d));x.restore()};
