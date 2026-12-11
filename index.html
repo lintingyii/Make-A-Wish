@@ -78,7 +78,8 @@ button:focus-visible,#actions button:focus-visible,#close:focus-visible{outline:
 #bg,#dim{position:absolute;left:-3000px;top:-3000px;width:6000px;height:6000px;pointer-events:none}
 #dim{z-index:-1;background:rgba(32,32,32,.25);transition:background-color .3s ease-in}
 #box{z-index:1}
-#bg{z-index:-2;background-color:#f1f1f1;background-image:linear-gradient(90deg,#b5b5b540 1px,transparent 1px),linear-gradient(#b5b5b540 1px,transparent 1px)}
+#bg{z-index:-2;background-color:#f1f1f1;overflow:hidden}
+#bg svg{position:absolute;display:block}
 #lineM{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);margin:0;z-index:2;pointer-events:none;color:#383637;font:28px/28px "Yay Demo","Nothing You Could Do",cursive;text-align:center;display:none}
 @media (min-width:601px){#lineM{display:none!important}}
 @media (max-width:600px){#line{display:none!important}}
@@ -168,7 +169,9 @@ go.onclick=()=>{text=wish.value.trim();wish.blur();$('start').classList.add('off
 again.onclick=()=>{ready=null;clearTimeout(timer);clearTimeout(hideTimer);$('actions').style.display='none';msg.textContent='';wish.value='';$('card').classList.remove('on');$('line').style.display=$('lineM').style.display='none';$('dim').style.background='rgba(32,32,32,.25)';imgs.forEach(m=>m.style.opacity=0);$('start').classList.remove('off')};
 function fit(){if(document.activeElement===$('wish'))return;const k=Math.min(innerWidth/430,innerHeight/737);$('stage').style.transform=`scale(${k})`;$('box').style.width=430*k+'px';$('box').style.height=737*k+'px';
 grid(k)}
-function grid(k){const c=32.304*k;$('bg').style.backgroundSize=c+'px '+c+'px';$('bg').style.backgroundPosition=(3000+4.3*k)+'px '+(3000+5.7*k)+'px'}
+function grid(k){const g=$('bg');let s=g.firstChild;if(!s){let d='';for(let n=-93;n<=93;n++){const v=(4.3+32.304*n).toFixed(3),w=(5.7+32.304*n).toFixed(3);d+=`M${v} -3000V3000M-3000 ${w}H3000`}
+ g.innerHTML=`<svg viewBox="-3000 -3000 6000 6000" aria-hidden="true"><path d="${d}" fill="none" stroke="#b5b5b5" stroke-opacity=".25" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>`;s=g.firstChild}
+ s.style.width=s.style.height=6000*k+'px';s.style.left=s.style.top=(3000-3000*k)+'px'}
 // On phones the on-screen keyboard (LINE / Instagram in-app browsers especially) shrinks the visible area
 // without moving the page, so the field and button end up hidden. While the field is focused, lift the whole
 // card just enough to keep the input and the Send button inside the visible area.
