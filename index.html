@@ -235,6 +235,11 @@ $('save').onclick=async()=>{const b=$('save');b.disabled=true;const name='make-a
  b.disabled=false;setTimeout(()=>b.textContent='Save image',2000)};
 $('close').onclick=()=>$('preview').style.display='none';
 addEventListener('resize',()=>{fit();lift()});fit();
-if(window.visualViewport){visualViewport.addEventListener('resize',lift);visualViewport.addEventListener('scroll',lift)}
-$('wish').addEventListener('focus',liftSoon);$('wish').addEventListener('blur',()=>setTimeout(()=>{lift();fit()},50));
+if(window.visualViewport){visualViewport.addEventListener('resize',()=>{fit();lift()});visualViewport.addEventListener('scroll',lift)}
+// In-app browsers (LINE etc.) don't always send a final resize once the keyboard / toolbars settle,
+// so re-measure a few times after anything that can change the visible size.
+function refit(){fit();[150,400,900,1800].forEach(t=>setTimeout(()=>{fit();lift()},t))}
+['orientationchange','pageshow','load','focus'].forEach(e=>addEventListener(e,refit));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refit()});
+$('wish').addEventListener('focus',liftSoon);$('wish').addEventListener('blur',()=>{lift();refit()});
 </script></body></html>
